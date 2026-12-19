@@ -107,6 +107,28 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .small{font-size:14px;color:var(--mut)}
 #pick{position:fixed;inset:0;background:var(--acc);color:#fff;display:grid;place-content:center;gap:18px;padding:24px;text-align:center;z-index:20}
 #pick[hidden],[hidden]{display:none}
+.calhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.calhd h2{margin:0;text-align:center}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cgrid .wd{text-align:center;font-size:13px;font-weight:600;color:var(--mut);padding:4px 0}
+.cday{position:relative;aspect-ratio:1;min-height:42px;border:2px solid transparent;border-radius:12px;background:var(--field);font-weight:600;font-size:16px;cursor:pointer;padding:0}
+.cday.today{color:var(--accd);border-color:var(--acc)}
+.cday.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+.cday b{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);min-width:6px;height:6px;border-radius:3px;background:var(--acc)}
+.cday.sel b{background:#fff}
+.ctask{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.ctask:last-child{border:0}
+.ctask input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--acc);margin-top:2px}
+.ctask div{flex:1}
+.ctask .tt{font-weight:600}
+.ctask.done .tt{text-decoration:line-through;color:var(--mut)}
+.ctask .meta{font-size:14px;color:var(--mut)}
+.ctask a{font-size:14px;color:var(--accd);font-weight:600}
+.ctask .icon{background:none;color:var(--mut);font-size:22px;flex:none}
+#cadd{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+#nbtn,#ntest{margin:4px 6px 0 0}
+#tcal .ctask{padding:6px 0}
+#tcal:not(:empty){margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 #pick h2{font-size:clamp(26px,6vw,38px);margin:0}
 #pick p{margin:0;font-size:17px}
 #pick button{background:#fff;color:#121620;border:0;border-radius:16px;min-height:64px;min-width:min(280px,80vw);font:700 22px var(--hf);cursor:pointer}
@@ -131,6 +153,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 </header>
 <nav id="tabs" aria-label="Sections">
   <button data-v="aaj"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg><span data-i="tabToday"></span></button>
+  <button data-v="cal"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-i="tabCal"></span></button>
   <button data-v="habits"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span data-i="tabHabits"></span></button>
   <button data-v="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8"/></svg><span data-i="tabGoals"></span></button>
   <button data-v="history"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2"/></svg><span data-i="tabHistory"></span></button>
@@ -158,6 +181,7 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
           </div>
         </article>
         <article class="card">
+          <div id="tcal"></div>
           <h2 data-i="top3H"></h2>
           <div class="task"><input type="checkbox" id="c0" data-f="c0" aria-label="1"><input type="text" id="t0" data-f="t0" data-ip="t0"></div>
           <div class="task"><input type="checkbox" id="c1" data-f="c1" aria-label="2"><input type="text" id="t1" data-f="t1" data-ip="t1"></div>
@@ -218,6 +242,44 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     </form>
   </section>
 
+  <section id="v-cal" hidden>
+    <div class="grid">
+      <article class="card sky">
+        <div class="calhd">
+          <button class="icon" id="cprev" type="button" data-ia="prevMonth">‹</button>
+          <h2 id="cmonth"></h2>
+          <button class="icon" id="cnext" type="button" data-ia="nextMonth">›</button>
+        </div>
+        <div class="cgrid" id="cgrid"></div>
+      </article>
+      <div class="col">
+        <article class="card">
+          <h2 id="cdayH"></h2>
+          <div id="ctasks"></div>
+          <form id="cadd">
+            <input type="text" id="ctitle" data-ip="ctitleP">
+            <div class="row2">
+              <label><span data-i="ctime"></span><input type="time" id="ctime"></label>
+              <label><span data-i="crem"></span><select id="crem"></select></label>
+            </div>
+            <button class="btn" type="submit" style="margin-top:12px;width:100%" data-i="caddB"></button>
+          </form>
+        </article>
+        <article class="card peach">
+          <h2 data-i="notifH"></h2>
+          <p class="small" id="nstat" style="margin:0 0 10px"></p>
+          <button class="btn" type="button" id="nbtn" data-i="notifOn"></button>
+          <button class="btn ghost" type="button" id="ntest" data-i="notifTest"></button>
+          <p class="small" data-i="notifHint" style="margin:12px 0 0"></p>
+        </article>
+        <article class="card">
+          <h2 data-i="upH"></h2>
+          <div id="cup"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="v-history" hidden>
     <article class="card sky">
       <h2 data-i="moodChartH"></h2>
@@ -263,6 +325,12 @@ area:'Life area',gnewP:'New goal, e.g. lose 5 kg by 31 March',addGoal:'Add goal'
 moodChartH:'Mood over the last 14 days',searchL:'Search old entries',searchP:'Type a word…',notFound:'Nothing found.',noEntries:'No entries yet. Start from the Today tab.',winPre:'Win: ',
 backup:'Backup',backupHint:'Copy your whole journal and keep it somewhere safe, or paste an old backup here to bring it back.',copyB:'Copy backup',pasteL:'Paste backup',restoreB:'Restore from backup',
 copied:'Backup copied. Paste it into a note or send it to yourself.',copyFail:'Could not copy. Copy it yourself from the box above.',restored:'Backup restored.',badBackup:'This backup does not look right.',
+tabCal:'Calendar',prevMonth:'Previous month',nextMonth:'Next month',wds:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+ctitleP:'Important task, e.g. pay the electricity bill',ctime:'Time',crem:'Reminder',caddB:'Add to calendar',noTasks:'Nothing on this day yet. Add a task below.',
+rems:['No reminder','At the time','10 minutes before','30 minutes before','1 hour before','1 day before'],
+notifH:'Notifications',notifOn:'Turn on notifications',notifTest:'Send a test',notifHint:'A reminder comes when the app is open or was used recently. For a reminder that rings for sure, also tap "Add to Google Calendar" on the task.',
+nsOn:'Notifications are on.',nsOff:'Notifications are off. Turn them on to get reminders.',nsDenied:'Notifications are blocked. Allow them for this app in your phone\'s settings.',nsNo:'This browser cannot show notifications.',
+testB:'Notifications are working.',upH:'Coming up',noUp:'Nothing coming up.',gcal:'Add to Google Calendar',allDay:'All day',calToday:'On your calendar today',missed:'Missed reminder',delTask:'Remove task',
 kStreak:'Journal streak',kHabits:'Today\'s habits',kMood:'7-day mood',days:'days',saving:'Saving…',saved:'Saved on this phone',removed:'Removed',undo:'Undo',
 moods:['Bad','Not good','Okay','Good','Great'],
 habitsDef:['Wake up early','Exercise or walk','20 minutes of reading','10 minutes of meditation','No junk food','Social media under 1 hour'],
@@ -280,6 +348,12 @@ area:'जीवन का हिस्सा',gnewP:'नया लक्ष्�
 moodChartH:'पिछले 14 दिन का मूड',searchL:'पुरानी एंट्री में खोजें',searchP:'कोई शब्द लिखो…',notFound:'कुछ नहीं मिला।',noEntries:'अभी कोई एंट्री नहीं। "आज" टैब से शुरू करो।',winPre:'जीत: ',
 backup:'बैकअप',backupHint:'अपना पूरा जर्नल कॉपी करके कहीं सुरक्षित रख लो, या पुराना बैकअप यहाँ पेस्ट करके वापस लाओ।',copyB:'बैकअप कॉपी करो',pasteL:'बैकअप पेस्ट करो',restoreB:'बैकअप से वापस लाओ',
 copied:'बैकअप कॉपी हो गया। किसी नोट में पेस्ट करके या खुद को भेजकर रख लो।',copyFail:'कॉपी नहीं हो पाया, ऊपर के बॉक्स से खुद कॉपी कर लो।',restored:'बैकअप वापस आ गया।',badBackup:'यह बैकअप सही नहीं लग रहा।',
+tabCal:'कैलेंडर',prevMonth:'पिछला महीना',nextMonth:'अगला महीना',wds:['सोम','मंगल','बुध','गुरु','शुक्र','शनि','रवि'],
+ctitleP:'ज़रूरी काम, जैसे बिजली का बिल भरना',ctime:'समय',crem:'रिमाइंडर',caddB:'कैलेंडर में जोड़ो',noTasks:'इस दिन अभी कुछ नहीं है। नीचे से काम जोड़ो।',
+rems:['कोई रिमाइंडर नहीं','ठीक समय पर','10 मिनट पहले','30 मिनट पहले','1 घंटा पहले','1 दिन पहले'],
+notifH:'नोटिफिकेशन',notifOn:'नोटिफिकेशन चालू करो',notifTest:'टेस्ट भेजो',notifHint:'रिमाइंडर तब आता है जब ऐप खुला हो या हाल में इस्तेमाल हुआ हो। पक्का बजने वाला रिमाइंडर चाहिए तो काम पर "Google Calendar में जोड़ो" भी दबा दो।',
+nsOn:'नोटिफिकेशन चालू हैं।',nsOff:'नोटिफिकेशन बंद हैं। रिमाइंडर पाने के लिए चालू करो।',nsDenied:'नोटिफिकेशन ब्लॉक हैं। फ़ोन की सेटिंग में इस ऐप के लिए इन्हें चालू करो।',nsNo:'यह ब्राउज़र नोटिफिकेशन नहीं दिखा सकता।',
+testB:'नोटिफिकेशन काम कर रहे हैं।',upH:'आने वाले काम',noUp:'आगे कोई काम नहीं।',gcal:'Google Calendar में जोड़ो',allDay:'पूरा दिन',calToday:'आज कैलेंडर में',missed:'छूटा हुआ रिमाइंडर',delTask:'काम हटाओ',
 kStreak:'जर्नल लगातार',kHabits:'आज की आदतें',kMood:'7 दिन का मूड',days:'दिन',saving:'सेव हो रहा है…',saved:'इस फ़ोन में सेव है',removed:'हटा दिया',undo:'वापस लाओ',
 moods:['बुरा','ठीक नहीं','ठीक','अच्छा','ज़बरदस्त'],
 habitsDef:['सुबह जल्दी उठना','व्यायाम या टहलना','20 मिनट पढ़ाई','10 मिनट ध्यान','जंक फूड नहीं','सोशल मीडिया 1 घंटे से कम'],
@@ -300,10 +374,10 @@ const DEF_IDS=['h1','h2','h3','h4','h5','h6'];
 const AREA_IDS=['Health','Paisa aur career','Rishte','Mann aur sukoon','Seekhna'];
 const areaName=a=>{const i=AREA_IDS.indexOf(a);return i<0?a:t('areas')[i]};
 
-let S={days:{},habits:null,goals:null};
+let S={days:{},habits:null,goals:null,cal:null};
 let cur=today(),view='aaj';
 const LK='lifejournal.v1';
-try{const j=JSON.parse(localStorage.getItem(LK)||'null');if(j&&typeof j==='object')S={days:j.days||{},habits:j.habits||null,goals:j.goals||null}}catch(e){}
+try{const j=JSON.parse(localStorage.getItem(LK)||'null');if(j&&typeof j==='object')S={days:j.days||{},habits:j.habits||null,goals:j.goals||null,cal:j.cal||null}}catch(e){}
 const cacheLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
 /* default habits show in the chosen language until the person edits the list */
 const habits=()=>S.habits?.list||DEF_IDS.map((id,i)=>({id,n:t('habitsDef')[i]}));
@@ -323,6 +397,7 @@ function applyLang(){
   document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
   document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
   $('langBtn').textContent=t('langBtn');
+  const rv=$('crem').value||'0';$('crem').innerHTML=REM_V.map((v,i)=>`<option value="${v}">${esc(t('rems')[i])}</option>`).join('');$('crem').value=rv;
   $('garea').innerHTML=AREA_IDS.map((a,i)=>`<option value="${esc(a)}">${esc(t('areas')[i])}</option>`).join('');
   flag(t('saved'));
   renderAll();
@@ -414,16 +489,78 @@ $('q').addEventListener('input',renderHistory);
 $('entries').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;cur=b.dataset.go;location.hash='aaj'});
 $('copyB').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('bmsg').textContent=t('copied')}catch(e){$('restore').value=JSON.stringify(S);$('bmsg').textContent=t('copyFail')}};
 $('restoreB').onclick=()=>{try{const j=JSON.parse($('restore').value);if(!j||typeof j.days!=='object')throw 0;
-  Object.entries(j.days).forEach(([k,v])=>{S.days[k]=v});if(j.habits)S.habits=j.habits;if(j.goals)S.goals=j.goals;cacheLocal();
+  Object.entries(j.days).forEach(([k,v])=>{S.days[k]=v});if(j.habits)S.habits=j.habits;if(j.goals)S.goals=j.goals;if(j.cal)S.cal=j.cal;cacheLocal();
   $('restore').value='';$('bmsg').textContent=t('restored');renderAll()}catch(e){$('bmsg').textContent=t('badBackup')}};
 
+/* ---------- calendar ---------- */
+const REM_V=[-1,0,10,30,60,1440];
+const calList=()=>S.cal?.list||[];
+const saveCal=list=>{S.cal={list,ts:Date.now()};cacheLocal();flag(t('saved'))};
+let cSel=today(),cMon=today().slice(0,7);
+const loc=()=>lang==='en'?'en-IN':'hi-IN';
+const remAt=c=>{const[h,m]=(c.time||'09:00').split(':').map(Number);const d=parse(c.date);d.setHours(h,m,0,0);return d.getTime()-c.rem*60000};
+const fmtTime=s=>{if(!s)return t('allDay');const[h,m]=s.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);return d.toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit'})};
+const byTime=(a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99'));
+function gcalUrl(c){const ymd=c.date.replace(/-/g,'');let dates;
+  if(c.time){const d=parse(c.date);const[h,m]=c.time.split(':').map(Number);d.setHours(h,m+60,0,0);
+    dates=ymd+'T'+c.time.replace(':','')+'00/'+key(d).replace(/-/g,'')+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'}
+  else dates=ymd+'/'+addDays(c.date,1).replace(/-/g,'');
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(c.t)+'&dates='+dates}
+const taskRow=(c,showDate)=>`<div class="ctask ${c.done?'done':''}"><input type="checkbox" data-cdone="${esc(c.id)}" ${c.done?'checked':''} aria-label="${esc(c.t)}"><div><div class="tt">${esc(c.t)}</div><div class="meta">${showDate?esc(fmt(c.date,{weekday:'short',day:'numeric',month:'short'}))+' · ':''}${esc(fmtTime(c.time))}${c.rem>=0?' · '+esc(t('crem'))+': '+esc(t('rems')[REM_V.indexOf(c.rem)]||''):''}</div><a href="${esc(gcalUrl(c))}" target="_blank" rel="noopener">${esc(t('gcal'))}</a></div><button class="icon" type="button" data-cdel="${esc(c.id)}" aria-label="${esc(t('delTask'))}">×</button></div>`;
+function renderCal(){
+  const[y,m]=cMon.split('-').map(Number),first=new Date(y,m-1,1);
+  $('cmonth').textContent=first.toLocaleDateString(loc(),{month:'long',year:'numeric'});
+  const off=(first.getDay()+6)%7,n=new Date(y,m,0).getDate(),L=calList(),cnt={};
+  L.forEach(c=>{if(!c.done)cnt[c.date]=(cnt[c.date]||0)+1});
+  let h=t('wds').map(w=>`<div class="wd">${esc(w)}</div>`).join('')+'<div></div>'.repeat(off);
+  for(let d=1;d<=n;d++){const k=y+'-'+pad(m)+'-'+pad(d);h+=`<button type="button" class="cday ${k===today()?'today':''} ${k===cSel?'sel':''}" data-cd="${k}" aria-label="${esc(fmt(k))}">${d}${cnt[k]?'<b></b>':''}</button>`}
+  $('cgrid').innerHTML=h;
+  $('cdayH').textContent=cSel===today()?t('today')+', '+fmt(cSel,{day:'numeric',month:'long'}):fmt(cSel);
+  const mine=L.filter(c=>c.date===cSel).sort(byTime);
+  $('ctasks').innerHTML=mine.length?mine.map(c=>taskRow(c,false)).join(''):`<p class="empty">${esc(t('noTasks'))}</p>`;
+  const up=L.filter(c=>!c.done&&c.date>=today()).sort(byTime).slice(0,6);
+  $('cup').innerHTML=up.length?up.map(c=>taskRow(c,true)).join(''):`<p class="empty">${esc(t('noUp'))}</p>`;
+  nstat();
+}
+function renderTodayCal(){const L=calList().filter(c=>c.date===cur).sort(byTime);$('tcal').innerHTML=L.length?`<h2>${esc(t('calToday'))}</h2>`+L.map(c=>taskRow(c,false)).join(''):''}
+$('cgrid').addEventListener('click',e=>{const b=e.target.closest('[data-cd]');if(!b)return;cSel=b.dataset.cd;renderCal()});
+const shiftMon=n=>{const[y,m]=cMon.split('-').map(Number),d=new Date(y,m-1+n,1);cMon=d.getFullYear()+'-'+pad(d.getMonth()+1);renderCal()};
+$('cprev').onclick=()=>shiftMon(-1);$('cnext').onclick=()=>shiftMon(1);
+$('cadd').addEventListener('submit',e=>{e.preventDefault();const tx=$('ctitle').value.trim();if(!tx)return;
+  const rem=+$('crem').value;saveCal([...calList(),{id:uidGen(),date:cSel,time:$('ctime').value,rem,t:tx,done:false,notified:false}]);
+  $('ctitle').value='';$('ctime').value='';renderCal();
+  if(rem>=0&&canN&&Notification.permission==='default')askN()});
+document.addEventListener('change',e=>{const id=e.target.dataset?.cdone;if(!id)return;saveCal(calList().map(c=>c.id===id?{...c,done:e.target.checked}:c));renderAll()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cdel]');if(!b)return;const old=calList();saveCal(old.filter(c=>c.id!==b.dataset.cdel));renderAll();toast(t('removed'),()=>{saveCal(old);renderAll()})});
+
+/* ---------- notifications ---------- */
+const canN='Notification' in window;
+function nstat(){const p=canN?Notification.permission:'none';
+  $('nstat').textContent=p==='granted'?t('nsOn'):p==='denied'?t('nsDenied'):p==='none'?t('nsNo'):t('nsOff');
+  $('nbtn').hidden=p!=='default';$('ntest').hidden=p!=='granted'}
+async function askN(){if(!canN)return;try{await Notification.requestPermission()}catch(e){}if(view==='cal')nstat();checkRem()}
+async function notify(title,body,tag){
+  try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.showNotification(title,{body,tag,icon:'icon-192.png',badge:'icon-192.png'});return}}catch(e){}
+  try{new Notification(title,{body,tag,icon:'icon-192.png'})}catch(e){}}
+function checkRem(){
+  if(!canN||Notification.permission!=='granted')return;
+  const now=Date.now();let ch=false;
+  const L=calList().map(c=>{if(c.rem<0||c.done||c.notified)return c;const at=remAt(c);if(at>now)return c;ch=true;
+    if(now-at<864e5)notify(c.t,(now-at>15*60000?t('missed')+' · ':'')+fmt(c.date,{day:'numeric',month:'short'})+' · '+fmtTime(c.time),c.id);
+    return{...c,notified:true}});
+  if(ch){saveCal(L);if(view==='cal')renderCal()}}
+$('nbtn').onclick=askN;
+$('ntest').onclick=()=>notify(t('title'),t('testB'),'test');
+setInterval(checkRem,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkRem();renderAll()}});
+
 /* ---------- views ---------- */
-const VIEWS=['aaj','habits','goals','history'];
+const VIEWS=['aaj','cal','habits','goals','history'];
 function show(){view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'aaj';
   VIEWS.forEach(v=>$('v-'+v).hidden=v!==view);
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
   renderAll()}
-function renderAll(){kpis();if(view==='aaj')fillToday();if(view==='habits')renderHabits();if(view==='goals')renderGoals();if(view==='history')renderHistory()}
+function renderAll(){kpis();if(view==='aaj'){fillToday();renderTodayCal()}if(view==='cal')renderCal();if(view==='habits')renderHabits();if(view==='goals')renderGoals();if(view==='history')renderHistory()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;location.hash=b.dataset.v;scrollTo(0,0)});
 addEventListener('hashchange',show);
 
@@ -433,7 +570,7 @@ $('pick').addEventListener('click',e=>{const l=e.target.dataset.lang;if(l)setLan
 $('langBtn').onclick=()=>setLang(lang==='en'?'hi':'en');
 if(!lang)$('pick').hidden=false;
 view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'aaj';
-show();applyLang();
+show();applyLang();checkRem();
 
 /* ---------- offline app ---------- */
 try{navigator.storage?.persist?.()}catch(e){}
