@@ -33,10 +33,12 @@ header{background:var(--acc);color:#fff;padding-top:clamp(22px,4vw,44px)}
 .kpis{display:flex;flex-wrap:wrap;gap:10px 28px}
 .kpi b{display:block;font:700 34px/1.1 var(--hf)}
 .kpi span{font-size:14px;opacity:.92}
-nav{display:flex;gap:4px;margin-top:22px;overflow-x:auto}
-nav button{flex:none;background:none;border:0;color:#fff;font-weight:600;font-size:16px;padding:12px 18px;border-radius:14px 14px 0 0;min-height:46px;cursor:pointer;opacity:.9}
-nav button[aria-current=true]{background:var(--bg);color:var(--ink);opacity:1}
-main{padding-block:22px 60px}
+header{padding-bottom:22px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+nav button{flex:1;background:none;border:0;color:var(--mut);padding:8px 0 7px;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:58px;cursor:pointer}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=true]{color:var(--acc)}
+main{padding-block:22px calc(96px + env(safe-area-inset-bottom))}
 button,input,select,textarea{font:inherit;color:inherit}
 input,select,textarea{font-size:16px;background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
 textarea{min-height:120px;resize:vertical}
@@ -65,8 +67,11 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc)}
 .task input[type=checkbox],.chk input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--acc)}
 .task input[type=text]{flex:1}
 .task.done input[type=text]{text-decoration:line-through;color:var(--mut)}
-.chk{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500;color:var(--ink);margin:0;cursor:pointer;min-height:48px}
-.chk:last-child{border:0}
+.hrow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.hrow:last-child{border:0}
+.hrow .icon{background:none;color:var(--mut);font-size:22px;flex:none}
+.chk{flex:1;display:flex;align-items:center;gap:12px;padding:10px 4px;font-size:16px;font-weight:500;color:var(--ink);margin:0;cursor:pointer;min-height:48px}
+#hlist .chk{border:0}
 .chk em{margin-left:auto;font-style:normal;font-size:14px;color:var(--mut);white-space:nowrap}
 .chk em.hot{color:var(--accd);font-weight:700}
 #prompt{font:600 20px/1.35 var(--hf);margin:0 0 12px}
@@ -95,7 +100,7 @@ table{border-collapse:collapse;width:100%}
 .entry{display:block;width:100%;text-align:left;background:var(--card);border:0;border-radius:16px;padding:14px 16px;cursor:pointer;margin-top:10px}
 .entry b{font-family:var(--hf)}
 .entry p{margin:4px 0 0;color:var(--mut);font-size:15px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;z-index:9}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;z-index:9}
 .toast button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 14px;min-height:40px;font-weight:600;cursor:pointer}
 details{margin-top:28px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
@@ -123,13 +128,13 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
     </div>
     <div class="kpis" id="kpis"></div>
   </div>
-  <nav class="wrap" id="tabs" aria-label="Sections">
-    <button data-v="aaj" data-i="tabToday"></button>
-    <button data-v="habits" data-i="tabHabits"></button>
-    <button data-v="goals" data-i="tabGoals"></button>
-    <button data-v="history" data-i="tabHistory"></button>
-  </nav>
 </header>
+<nav id="tabs" aria-label="Sections">
+  <button data-v="aaj"><svg viewBox="0 0 24 24"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg><span data-i="tabToday"></span></button>
+  <button data-v="habits"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg><span data-i="tabHabits"></span></button>
+  <button data-v="goals"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8"/></svg><span data-i="tabGoals"></span></button>
+  <button data-v="history"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2"/></svg><span data-i="tabHistory"></span></button>
+</nav>
 
 <main class="wrap">
   <section id="v-aaj">
@@ -161,7 +166,10 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
         <article class="card">
           <h2 data-i="habitsH"></h2>
           <div id="hchecks"></div>
-          <p class="small" data-i="habitsHint"></p>
+          <form id="hadd2" class="li" style="margin-top:12px">
+            <input type="text" id="hnew2" data-ip="hnewP">
+            <button class="btn" type="submit" data-i="add"></button>
+          </form>
         </article>
       </div>
       <div class="col">
@@ -346,7 +354,7 @@ function fillToday(){
 function renderMoods(){const m=day(cur).mood;$('moods').innerHTML=MOOD_C.map((c,i)=>`<button type="button" data-mood="${i+1}" aria-pressed="${m===i+1}"><i style="background:${c}"></i>${esc(moodName(i+1))}</button>`).join('')}
 function renderChecks(){
   const d=day(cur),hs=habits();
-  $('hchecks').innerHTML=hs.length?hs.map(h=>{const s=streak(x=>x.h?.[h.id]);return`<label class="chk"><input type="checkbox" data-h="${esc(h.id)}" ${d.h?.[h.id]?'checked':''}>${esc(h.n)}<em class="${s>=3?'hot':''}">${s?esc(t('streakN')(s)):''}</em></label>`}).join(''):`<p class="empty">${esc(t('noHabits'))}</p>`;
+  $('hchecks').innerHTML=hs.length?hs.map(h=>{const s=streak(x=>x.h?.[h.id]);return`<div class="hrow"><label class="chk"><input type="checkbox" data-h="${esc(h.id)}" ${d.h?.[h.id]?'checked':''}>${esc(h.n)}<em class="${s>=3?'hot':''}">${s?esc(t('streakN')(s)):''}</em></label><button class="icon" type="button" data-del="${esc(h.id)}" aria-label="${esc(t('delHabit'))}: ${esc(h.n)}">×</button></div>`}).join(''):`<p class="empty">${esc(t('noHabits'))}</p>`;
 }
 const ed=()=>S.days[cur]??={};
 $('v-aaj').addEventListener('input',e=>{
@@ -377,7 +385,10 @@ const saveHabits=list=>{S.habits={list};touch('habits')};
 $('hadd').addEventListener('submit',e=>{e.preventDefault();const n=$('hnew').value.trim();if(!n)return;saveHabits([...habits(),{id:uidGen(),n}]);$('hnew').value='';renderHabits();kpis()});
 $('hlist').addEventListener('input',e=>{const id=e.target.dataset.ren;if(!id)return;saveHabits(habits().map(h=>h.id===id?{...h,n:e.target.value}:h))});
 $('hlist').addEventListener('change',()=>renderHabits());
-$('hlist').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;const old=habits();const h=old.find(x=>x.id===id);saveHabits(old.filter(x=>x.id!==id));renderHabits();kpis();toast(t('removed')+': '+h.n,()=>{saveHabits(old);renderHabits();kpis()})});
+const delHabit=e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del,old=habits(),h=old.find(x=>x.id===id);if(!h)return;saveHabits(old.filter(x=>x.id!==id));renderAll();toast(t('removed')+': '+h.n,()=>{saveHabits(old);renderAll()})};
+$('hlist').addEventListener('click',delHabit);
+$('hchecks').addEventListener('click',delHabit);
+$('hadd2').addEventListener('submit',e=>{e.preventDefault();const n=$('hnew2').value.trim();if(!n)return;saveHabits([...habits(),{id:uidGen(),n}]);$('hnew2').value='';renderChecks();kpis()});
 
 /* ---------- goals view ---------- */
 function renderGoals(){
@@ -413,7 +424,7 @@ function show(){view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
   renderAll()}
 function renderAll(){kpis();if(view==='aaj')fillToday();if(view==='habits')renderHabits();if(view==='goals')renderGoals();if(view==='history')renderHistory()}
-$('tabs').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)location.hash=v});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;location.hash=b.dataset.v;scrollTo(0,0)});
 addEventListener('hashchange',show);
 
 /* ---------- language choice ---------- */
