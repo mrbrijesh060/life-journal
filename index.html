@@ -83,7 +83,8 @@ table{border-collapse:collapse;width:100%}
 .sq.on{background:var(--acc)}
 .list{display:grid;gap:8px;margin-top:8px}
 .li{display:flex;gap:8px;align-items:center}
-.li input{flex:1}
+.li input,.li select{flex:1;width:auto}
+.li .btn{flex:none}
 .areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .goal{padding:12px 0;border-bottom:1px solid var(--line)}
 .goal:last-child{border:0}
@@ -270,6 +271,10 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
           <p class="small" id="nstat" style="margin:0 0 10px"></p>
           <button class="btn" type="button" id="nbtn" data-i="notifOn"></button>
           <button class="btn ghost" type="button" id="ntest" data-i="notifTest"></button>
+          <label for="snd" data-i="soundL"></label>
+          <div class="li" style="margin-top:5px"><select id="snd"></select><button class="btn ghost" type="button" id="sndPlay" data-i="play"></button></div>
+          <label class="chk" style="padding-left:0"><input type="checkbox" id="vib"><span data-i="vibL"></span></label>
+          <p class="small" data-i="soundHint" style="margin:4px 0 0"></p>
           <p class="small" data-i="notifHint" style="margin:12px 0 0"></p>
         </article>
         <article class="card">
@@ -331,6 +336,8 @@ rems:['No reminder','At the time','10 minutes before','30 minutes before','1 hou
 notifH:'Notifications',notifOn:'Turn on notifications',notifTest:'Send a test',notifHint:'A reminder comes when the app is open or was used recently. For a reminder that rings for sure, also tap "Add to Google Calendar" on the task.',
 nsOn:'Notifications are on.',nsOff:'Notifications are off. Turn them on to get reminders.',nsDenied:'Notifications are blocked. Allow them for this app in your phone\'s settings.',nsNo:'This browser cannot show notifications.',
 testB:'Notifications are working.',upH:'Coming up',noUp:'Nothing coming up.',gcal:'Add to Google Calendar',allDay:'All day',calToday:'On your calendar today',missed:'Missed reminder',delTask:'Remove task',
+soundL:'Reminder sound',sounds:['Bell','Chime','Beep','Alarm','No sound'],play:'Listen',vibL:'Vibrate',
+soundHint:'This sound plays when a reminder comes while the app is open. For notifications that come when the app is closed, your phone\'s own sound plays. To change it: press and hold the Life journal icon → App info → Notifications → Sound.',
 kStreak:'Journal streak',kHabits:'Today\'s habits',kMood:'7-day mood',days:'days',saving:'Saving…',saved:'Saved on this phone',removed:'Removed',undo:'Undo',
 moods:['Bad','Not good','Okay','Good','Great'],
 habitsDef:['Wake up early','Exercise or walk','20 minutes of reading','10 minutes of meditation','No junk food','Social media under 1 hour'],
@@ -354,6 +361,8 @@ rems:['कोई रिमाइंडर नहीं','ठीक समय प
 notifH:'नोटिफिकेशन',notifOn:'नोटिफिकेशन चालू करो',notifTest:'टेस्ट भेजो',notifHint:'रिमाइंडर तब आता है जब ऐप खुला हो या हाल में इस्तेमाल हुआ हो। पक्का बजने वाला रिमाइंडर चाहिए तो काम पर "Google Calendar में जोड़ो" भी दबा दो।',
 nsOn:'नोटिफिकेशन चालू हैं।',nsOff:'नोटिफिकेशन बंद हैं। रिमाइंडर पाने के लिए चालू करो।',nsDenied:'नोटिफिकेशन ब्लॉक हैं। फ़ोन की सेटिंग में इस ऐप के लिए इन्हें चालू करो।',nsNo:'यह ब्राउज़र नोटिफिकेशन नहीं दिखा सकता।',
 testB:'नोटिफिकेशन काम कर रहे हैं।',upH:'आने वाले काम',noUp:'आगे कोई काम नहीं।',gcal:'Google Calendar में जोड़ो',allDay:'पूरा दिन',calToday:'आज कैलेंडर में',missed:'छूटा हुआ रिमाइंडर',delTask:'काम हटाओ',
+soundL:'रिमाइंडर की आवाज़',sounds:['घंटी','चाइम','बीप','अलार्म','कोई आवाज़ नहीं'],play:'सुनो',vibL:'वाइब्रेट (कंपन)',
+soundHint:'यह आवाज़ तब बजती है जब ऐप खुला हो और रिमाइंडर आए। ऐप बंद होने पर आने वाले नोटिफिकेशन में फ़ोन की अपनी आवाज़ बजती है। उसे बदलने के लिए: लाइफ जर्नल के आइकन को दबाकर रखो → App info → Notifications → Sound।',
 kStreak:'जर्नल लगातार',kHabits:'आज की आदतें',kMood:'7 दिन का मूड',days:'दिन',saving:'सेव हो रहा है…',saved:'इस फ़ोन में सेव है',removed:'हटा दिया',undo:'वापस लाओ',
 moods:['बुरा','ठीक नहीं','ठीक','अच्छा','ज़बरदस्त'],
 habitsDef:['सुबह जल्दी उठना','व्यायाम या टहलना','20 मिनट पढ़ाई','10 मिनट ध्यान','जंक फूड नहीं','सोशल मीडिया 1 घंटे से कम'],
@@ -377,7 +386,7 @@ const areaName=a=>{const i=AREA_IDS.indexOf(a);return i<0?a:t('areas')[i]};
 let S={days:{},habits:null,goals:null,cal:null};
 let cur=today(),view='aaj';
 const LK='lifejournal.v1';
-try{const j=JSON.parse(localStorage.getItem(LK)||'null');if(j&&typeof j==='object')S={days:j.days||{},habits:j.habits||null,goals:j.goals||null,cal:j.cal||null}}catch(e){}
+try{const j=JSON.parse(localStorage.getItem(LK)||'null');if(j&&typeof j==='object')S={days:j.days||{},habits:j.habits||null,goals:j.goals||null,cal:j.cal||null,prefs:j.prefs||null}}catch(e){}
 const cacheLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
 /* default habits show in the chosen language until the person edits the list */
 const habits=()=>S.habits?.list||DEF_IDS.map((id,i)=>({id,n:t('habitsDef')[i]}));
@@ -398,6 +407,7 @@ function applyLang(){
   document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.ia)));
   $('langBtn').textContent=t('langBtn');
   const rv=$('crem').value||'0';$('crem').innerHTML=REM_V.map((v,i)=>`<option value="${v}">${esc(t('rems')[i])}</option>`).join('');$('crem').value=rv;
+  $('snd').innerHTML=SND.map((v,i)=>`<option value="${v}">${esc(t('sounds')[i])}</option>`).join('');$('snd').value=prefs().sound;$('vib').checked=prefs().vib;
   $('garea').innerHTML=AREA_IDS.map((a,i)=>`<option value="${esc(a)}">${esc(t('areas')[i])}</option>`).join('');
   flag(t('saved'));
   renderAll();
@@ -489,7 +499,7 @@ $('q').addEventListener('input',renderHistory);
 $('entries').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;cur=b.dataset.go;location.hash='aaj'});
 $('copyB').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('bmsg').textContent=t('copied')}catch(e){$('restore').value=JSON.stringify(S);$('bmsg').textContent=t('copyFail')}};
 $('restoreB').onclick=()=>{try{const j=JSON.parse($('restore').value);if(!j||typeof j.days!=='object')throw 0;
-  Object.entries(j.days).forEach(([k,v])=>{S.days[k]=v});if(j.habits)S.habits=j.habits;if(j.goals)S.goals=j.goals;if(j.cal)S.cal=j.cal;cacheLocal();
+  Object.entries(j.days).forEach(([k,v])=>{S.days[k]=v});if(j.habits)S.habits=j.habits;if(j.goals)S.goals=j.goals;if(j.cal)S.cal=j.cal;if(j.prefs)S.prefs=j.prefs;cacheLocal();
   $('restore').value='';$('bmsg').textContent=t('restored');renderAll()}catch(e){$('bmsg').textContent=t('badBackup')}};
 
 /* ---------- calendar ---------- */
@@ -539,8 +549,31 @@ function nstat(){const p=canN?Notification.permission:'none';
   $('nstat').textContent=p==='granted'?t('nsOn'):p==='denied'?t('nsDenied'):p==='none'?t('nsNo'):t('nsOff');
   $('nbtn').hidden=p!=='default';$('ntest').hidden=p!=='granted'}
 async function askN(){if(!canN)return;try{await Notification.requestPermission()}catch(e){}if(view==='cal')nstat();checkRem()}
+/* sound and vibration */
+const SND=['bell','chime','beep','alarm','none'];
+const prefs=()=>({sound:'bell',vib:true,...(S.prefs||{})});
+const savePrefs=p=>{S.prefs=p;cacheLocal()};
+let actx=null;
+const unlockAudio=()=>{try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume?.()}catch(e){}};
+document.addEventListener('pointerdown',unlockAudio,{once:true});
+function playSound(s){
+  if(!s||s==='none')return;unlockAudio();if(!actx)return;
+  const c=actx,s0=c.currentTime+0.05;
+  const tone=(f,st,dur,type='sine',vol=0.4)=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;
+    g.gain.setValueAtTime(0.0001,st);g.gain.exponentialRampToValueAtTime(vol,st+0.01);g.gain.exponentialRampToValueAtTime(0.0001,st+dur);
+    o.connect(g);g.connect(c.destination);o.start(st);o.stop(st+dur+0.05)};
+  if(s==='bell')[0,1.2].forEach(d=>{tone(880,s0+d,1.1);tone(1760,s0+d,0.6,'sine',0.15);tone(2640,s0+d,0.3,'sine',0.08)});
+  if(s==='chime')[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,s0+i*0.22,0.9));
+  if(s==='beep')[0,0.3,0.6].forEach(d=>tone(1000,s0+d,0.15,'square',0.15));
+  if(s==='alarm')for(let i=0;i<10;i++)tone(i%2?880:1175,s0+i*0.25,0.22,'square',0.15);
+}
+$('snd').addEventListener('change',e=>{savePrefs({...prefs(),sound:e.target.value});playSound(e.target.value)});
+$('sndPlay').onclick=()=>playSound($('snd').value);
+$('vib').addEventListener('change',e=>{savePrefs({...prefs(),vib:e.target.checked});if(e.target.checked)try{navigator.vibrate?.(300)}catch(x){}});
 async function notify(title,body,tag){
-  try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.showNotification(title,{body,tag,icon:'icon-192.png',badge:'icon-192.png'});return}}catch(e){}
+  const p=prefs(),vibrate=p.vib?[300,150,300,150,300]:[];
+  playSound(p.sound);if(p.vib)try{navigator.vibrate?.(vibrate)}catch(e){}
+  try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.showNotification(title,{body,tag,icon:'icon-192.png',badge:'icon-192.png',vibrate,silent:false,renotify:true,requireInteraction:true});return}}catch(e){}
   try{new Notification(title,{body,tag,icon:'icon-192.png'})}catch(e){}}
 function checkRem(){
   if(!canN||Notification.permission!=='granted')return;
