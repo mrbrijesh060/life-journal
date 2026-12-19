@@ -108,6 +108,15 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .small{font-size:14px;color:var(--mut)}
 #pick{position:fixed;inset:0;background:var(--acc);color:#fff;display:grid;place-content:center;gap:18px;padding:24px;text-align:center;z-index:20}
 #pick[hidden],[hidden]{display:none}
+#ring{position:fixed;inset:0;z-index:30;background:var(--acc);color:#fff;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center}
+#ring h2{font-size:clamp(28px,7vw,44px);margin:0;max-width:18ch}
+#ring p{margin:0;font-size:18px;opacity:.95}
+#ring button{border:0;border-radius:18px;min-height:64px;min-width:min(300px,80vw);font:700 22px var(--hf);cursor:pointer}
+#ringStop{background:#fff;color:#121620;margin-top:12px}
+#ringSnz{background:rgba(255,255,255,.2);color:#fff;border:2px solid #fff!important}
+.bellc svg{width:84px;height:84px;stroke:#fff;fill:none;stroke-width:1.6;stroke-linejoin:round;animation:shake .6s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+@media(prefers-reduced-motion:reduce){.bellc svg{animation:none}}
 .calhd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
 .calhd h2{margin:0;text-align:center}
 .cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
@@ -141,6 +150,14 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
   <p>बाद में ऊपर के बटन से बदल सकते हैं · You can change it later</p>
   <button type="button" data-lang="hi">हिंदी</button>
   <button type="button" data-lang="en">English</button>
+</div>
+
+<div id="ring" hidden role="alertdialog" aria-modal="true" aria-labelledby="ringT">
+  <div class="bellc"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg></div>
+  <h2 id="ringT"></h2>
+  <p id="ringM"></p>
+  <button type="button" id="ringStop" data-i="ringStop"></button>
+  <button type="button" id="ringSnz" data-i="ringSnooze"></button>
 </div>
 
 <header>
@@ -336,6 +353,7 @@ rems:['No reminder','At the time','10 minutes before','30 minutes before','1 hou
 notifH:'Notifications',notifOn:'Turn on notifications',notifTest:'Send a test',notifHint:'A reminder comes when the app is open or was used recently. For a reminder that rings for sure, also tap "Add to Google Calendar" on the task.',
 nsOn:'Notifications are on.',nsOff:'Notifications are off. Turn them on to get reminders.',nsDenied:'Notifications are blocked. Allow them for this app in your phone\'s settings.',nsNo:'This browser cannot show notifications.',
 testB:'Notifications are working.',upH:'Coming up',noUp:'Nothing coming up.',gcal:'Add to Google Calendar',allDay:'All day',calToday:'On your calendar today',missed:'Missed reminder',delTask:'Remove task',
+ringStop:'Stop',ringSnooze:'Remind me in 5 minutes',setAlarm:'Set alarm in phone clock',
 soundL:'Reminder sound',sounds:['Bell','Chime','Beep','Alarm','No sound'],play:'Listen',vibL:'Vibrate',
 soundHint:'This sound plays when a reminder comes while the app is open. For notifications that come when the app is closed, your phone\'s own sound plays. To change it: press and hold the Life journal icon → App info → Notifications → Sound.',
 kStreak:'Journal streak',kHabits:'Today\'s habits',kMood:'7-day mood',days:'days',saving:'Saving…',saved:'Saved on this phone',removed:'Removed',undo:'Undo',
@@ -361,6 +379,7 @@ rems:['कोई रिमाइंडर नहीं','ठीक समय प
 notifH:'नोटिफिकेशन',notifOn:'नोटिफिकेशन चालू करो',notifTest:'टेस्ट भेजो',notifHint:'रिमाइंडर तब आता है जब ऐप खुला हो या हाल में इस्तेमाल हुआ हो। पक्का बजने वाला रिमाइंडर चाहिए तो काम पर "Google Calendar में जोड़ो" भी दबा दो।',
 nsOn:'नोटिफिकेशन चालू हैं।',nsOff:'नोटिफिकेशन बंद हैं। रिमाइंडर पाने के लिए चालू करो।',nsDenied:'नोटिफिकेशन ब्लॉक हैं। फ़ोन की सेटिंग में इस ऐप के लिए इन्हें चालू करो।',nsNo:'यह ब्राउज़र नोटिफिकेशन नहीं दिखा सकता।',
 testB:'नोटिफिकेशन काम कर रहे हैं।',upH:'आने वाले काम',noUp:'आगे कोई काम नहीं।',gcal:'Google Calendar में जोड़ो',allDay:'पूरा दिन',calToday:'आज कैलेंडर में',missed:'छूटा हुआ रिमाइंडर',delTask:'काम हटाओ',
+ringStop:'बंद करो',ringSnooze:'5 मिनट बाद याद दिलाओ',setAlarm:'फ़ोन की घड़ी में अलार्म लगाओ',
 soundL:'रिमाइंडर की आवाज़',sounds:['घंटी','चाइम','बीप','अलार्म','कोई आवाज़ नहीं'],play:'सुनो',vibL:'वाइब्रेट (कंपन)',
 soundHint:'यह आवाज़ तब बजती है जब ऐप खुला हो और रिमाइंडर आए। ऐप बंद होने पर आने वाले नोटिफिकेशन में फ़ोन की अपनी आवाज़ बजती है। उसे बदलने के लिए: लाइफ जर्नल के आइकन को दबाकर रखो → App info → Notifications → Sound।',
 kStreak:'जर्नल लगातार',kHabits:'आज की आदतें',kMood:'7 दिन का मूड',days:'दिन',saving:'सेव हो रहा है…',saved:'इस फ़ोन में सेव है',removed:'हटा दिया',undo:'वापस लाओ',
@@ -508,7 +527,7 @@ const calList=()=>S.cal?.list||[];
 const saveCal=list=>{S.cal={list,ts:Date.now()};cacheLocal();flag(t('saved'))};
 let cSel=today(),cMon=today().slice(0,7);
 const loc=()=>lang==='en'?'en-IN':'hi-IN';
-const remAt=c=>{const[h,m]=(c.time||'09:00').split(':').map(Number);const d=parse(c.date);d.setHours(h,m,0,0);return d.getTime()-c.rem*60000};
+const remAt=c=>{if(c.snooze)return c.snooze;const[h,m]=(c.time||'09:00').split(':').map(Number);const d=parse(c.date);d.setHours(h,m,0,0);return d.getTime()-c.rem*60000};
 const fmtTime=s=>{if(!s)return t('allDay');const[h,m]=s.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);return d.toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit'})};
 const byTime=(a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99'));
 function gcalUrl(c){const ymd=c.date.replace(/-/g,'');let dates;
@@ -516,7 +535,11 @@ function gcalUrl(c){const ymd=c.date.replace(/-/g,'');let dates;
     dates=ymd+'T'+c.time.replace(':','')+'00/'+key(d).replace(/-/g,'')+'T'+pad(d.getHours())+pad(d.getMinutes())+'00'}
   else dates=ymd+'/'+addDays(c.date,1).replace(/-/g,'');
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(c.t)+'&dates='+dates}
-const taskRow=(c,showDate)=>`<div class="ctask ${c.done?'done':''}"><input type="checkbox" data-cdone="${esc(c.id)}" ${c.done?'checked':''} aria-label="${esc(c.t)}"><div><div class="tt">${esc(c.t)}</div><div class="meta">${showDate?esc(fmt(c.date,{weekday:'short',day:'numeric',month:'short'}))+' · ':''}${esc(fmtTime(c.time))}${c.rem>=0?' · '+esc(t('crem'))+': '+esc(t('rems')[REM_V.indexOf(c.rem)]||''):''}</div><a href="${esc(gcalUrl(c))}" target="_blank" rel="noopener">${esc(t('gcal'))}</a></div><button class="icon" type="button" data-cdel="${esc(c.id)}" aria-label="${esc(t('delTask'))}">×</button></div>`;
+/* Android clock alarm: only for a reminder within the next 24 hours, since the clock sets the next time of day */
+const isAndroid=/Android/i.test(navigator.userAgent);
+function alarmUrl(c){if(!isAndroid||c.done||c.rem<0)return'';const at=remAt(c),now=Date.now();if(at<=now||at-now>864e5)return'';
+  const d=new Date(at);return'intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR='+d.getHours()+';i.android.intent.extra.alarm.MINUTES='+d.getMinutes()+';S.android.intent.extra.alarm.MESSAGE='+encodeURIComponent(c.t)+';end'}
+const taskRow=(c,showDate)=>`<div class="ctask ${c.done?'done':''}"><input type="checkbox" data-cdone="${esc(c.id)}" ${c.done?'checked':''} aria-label="${esc(c.t)}"><div><div class="tt">${esc(c.t)}</div><div class="meta">${showDate?esc(fmt(c.date,{weekday:'short',day:'numeric',month:'short'}))+' · ':''}${esc(fmtTime(c.time))}${c.rem>=0?' · '+esc(t('crem'))+': '+esc(t('rems')[REM_V.indexOf(c.rem)]||''):''}</div><a href="${esc(gcalUrl(c))}" target="_blank" rel="noopener">${esc(t('gcal'))}</a>${alarmUrl(c)?`<br><a href="${esc(alarmUrl(c))}">${esc(t('setAlarm'))}</a>`:''}</div><button class="icon" type="button" data-cdel="${esc(c.id)}" aria-label="${esc(t('delTask'))}">×</button></div>`;
 function renderCal(){
   const[y,m]=cMon.split('-').map(Number),first=new Date(y,m-1,1);
   $('cmonth').textContent=first.toLocaleDateString(loc(),{month:'long',year:'numeric'});
@@ -555,7 +578,7 @@ const prefs=()=>({sound:'bell',vib:true,...(S.prefs||{})});
 const savePrefs=p=>{S.prefs=p;cacheLocal()};
 let actx=null;
 const unlockAudio=()=>{try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume?.()}catch(e){}};
-document.addEventListener('pointerdown',unlockAudio,{once:true});
+document.addEventListener('pointerdown',unlockAudio);
 function playSound(s){
   if(!s||s==='none')return;unlockAudio();if(!actx)return;
   const c=actx,s0=c.currentTime+0.05;
@@ -575,16 +598,39 @@ async function notify(title,body,tag){
   playSound(p.sound);if(p.vib)try{navigator.vibrate?.(vibrate)}catch(e){}
   try{const r=await navigator.serviceWorker?.getRegistration();if(r){await r.showNotification(title,{body,tag,icon:'icon-192.png',badge:'icon-192.png',vibrate,silent:false,renotify:true,requireInteraction:true});return}}catch(e){}
   try{new Notification(title,{body,tag,icon:'icon-192.png'})}catch(e){}}
+/* a due reminder rings on screen, again and again, until Stop or Snooze */
 function checkRem(){
-  if(!canN||Notification.permission!=='granted')return;
-  const now=Date.now();let ch=false;
-  const L=calList().map(c=>{if(c.rem<0||c.done||c.notified)return c;const at=remAt(c);if(at>now)return c;ch=true;
-    if(now-at<864e5)notify(c.t,(now-at>15*60000?t('missed')+' · ':'')+fmt(c.date,{day:'numeric',month:'short'})+' · '+fmtTime(c.time),c.id);
-    return{...c,notified:true}});
-  if(ch){saveCal(L);if(view==='cal')renderCal()}}
+  const now=Date.now(),vis=!document.hidden,perm=canN&&Notification.permission==='granted';let ch=false;
+  const L=calList().map(c=>{if(c.rem<0||c.done||c.notified)return c;const at=remAt(c);if(at>now)return c;
+    if(!vis&&!perm)return c;
+    ch=true;
+    if(!vis&&now-at<864e5)notify(c.t,(now-at>15*60000?t('missed')+' · ':'')+fmt(c.date,{day:'numeric',month:'short'})+' · '+fmtTime(c.time),c.id);
+    return{...c,notified:true,ack:false}});
+  if(ch){saveCal(L);if(view==='cal')renderCal()}
+  if(vis&&!ringing){const due=calList().find(c=>c.notified&&!c.ack&&!c.done&&c.rem>=0&&now-remAt(c)<36e5);if(due)ring(due)}
+}
+let ringing=null,ringTimer=null,wl=null;
+function ring(c){
+  ringing=c.id;$('ringT').textContent=c.t;
+  $('ringM').textContent=fmt(c.date,{weekday:'long',day:'numeric',month:'long'})+' · '+fmtTime(c.time);
+  $('ring').hidden=false;
+  const p=prefs(),beat=()=>{playSound(p.sound);if(p.vib)try{navigator.vibrate?.([700,300,700,300,700])}catch(e){}};
+  beat();clearInterval(ringTimer);ringTimer=setInterval(beat,2700);
+  try{navigator.wakeLock?.request('screen').then(l=>{wl=l}).catch(()=>{})}catch(e){}
+}
+function endRing(patch){
+  clearInterval(ringTimer);ringTimer=null;try{navigator.vibrate?.(0)}catch(e){}
+  try{wl?.release()}catch(e){}wl=null;
+  $('ring').hidden=true;const id=ringing;ringing=null;
+  saveCal(calList().map(c=>c.id===id?{...c,...patch}:c));
+  navigator.serviceWorker?.getRegistration().then(r=>r?.getNotifications({tag:id})).then(ns=>ns?.forEach(n=>n.close())).catch(()=>{});
+  renderAll();checkRem();
+}
+$('ringStop').onclick=()=>endRing({ack:true});
+$('ringSnz').onclick=()=>endRing({snooze:Date.now()+5*60000,notified:false,ack:false});
 $('nbtn').onclick=askN;
 $('ntest').onclick=()=>notify(t('title'),t('testB'),'test');
-setInterval(checkRem,30000);
+setInterval(checkRem,15000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkRem();renderAll()}});
 
 /* ---------- views ---------- */
