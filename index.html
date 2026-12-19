@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff5a36">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Life journal">
+<title>Life journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f131b);--ink:light-dark(#121620,#eef1f6);--mut:light-dark(#5a6272,#9aa3b4);
+--acc:#ff5a36;--accd:light-dark(#e2421f,#ff7a5c);--sky:light-dark(#dcefff,#17263a);--sky2:light-dark(#c3e2ff,#21344d);
+--peach:light-dark(#ffe4db,#3a1f19);--card:light-dark(#f5f9ff,#161c27);--line:light-dark(#d4deea,#2a3342);--field:light-dark(#ffffff,#0f141d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05}
+h2{font-size:19px;margin-bottom:12px}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
+header{background:var(--acc);color:#fff;padding-top:clamp(22px,4vw,44px)}
+.hd{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between}
+.sub{margin:8px 0 0;font-size:17px;opacity:.95;max-width:46ch}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px}
+.kpi b{display:block;font:700 34px/1 Sora,sans-serif}
+.kpi span{font-size:14px;opacity:.92}
+nav{display:flex;gap:4px;margin-top:22px;overflow-x:auto}
+nav button{flex:none;background:none;border:0;color:#fff;font:600 16px Inter,sans-serif;padding:12px 18px;border-radius:14px 14px 0 0;min-height:46px;cursor:pointer;opacity:.9}
+nav button[aria-current=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding-block:22px 60px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:120px;resize:vertical}
+:focus-visible{outline:3px solid var(--accd);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin-top:12px}
+label>input,label>textarea{margin-top:5px;color:var(--ink);font-weight:400}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer}
+.ghost{background:var(--sky2);color:var(--ink)}
+.icon{background:var(--sky2);border:0;border-radius:12px;min-width:44px;min-height:44px;font-size:20px;cursor:pointer}
+.icon:disabled{opacity:.35;cursor:default}
+.datebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+#dlabel{font:700 22px Sora,sans-serif;margin-inline:6px}
+#saved{margin-left:auto;font-size:14px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;align-items:start}
+.col{display:grid;gap:18px}
+.card{background:var(--card);border-radius:20px;padding:20px}
+.card.sky{background:var(--sky)}
+.card.peach{background:var(--peach)}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.moods button{border:2px solid transparent;background:var(--field);border-radius:14px;padding:10px 4px;min-height:74px;cursor:pointer;font-size:13px;font-weight:600;display:grid;justify-items:center;gap:6px}
+.moods i{width:26px;height:26px;border-radius:50%;display:block}
+.moods button[aria-pressed=true]{border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc)}
+.task{display:flex;gap:10px;align-items:center;margin-top:10px}
+.task input[type=checkbox],.chk input{width:26px;height:26px;min-height:0;flex:none;accent-color:var(--acc)}
+.task input[type=text]{flex:1}
+.task.done input[type=text]{text-decoration:line-through;color:var(--mut)}
+.chk{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:16px;font-weight:500;color:var(--ink);margin:0;cursor:pointer;min-height:48px}
+.chk:last-child{border:0}
+.chk em{margin-left:auto;font-style:normal;font-size:14px;color:var(--mut)}
+.chk em.hot{color:var(--accd);font-weight:700}
+#prompt{font:600 20px/1.3 Sora,sans-serif;margin:0 0 12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+.hg td,.hg th{padding:4px 3px;text-align:center;font-size:13px;font-weight:500;color:var(--mut)}
+.hg th:first-child,.hg td:first-child{text-align:left;color:var(--ink);font-size:15px;white-space:nowrap;padding-right:12px}
+.sq{width:22px;height:22px;border-radius:6px;background:var(--sky2);margin:auto}
+.sq.on{background:var(--acc)}
+.list{display:grid;gap:8px;margin-top:8px}
+.li{display:flex;gap:8px;align-items:center}
+.li input{flex:1}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.goal{padding:12px 0;border-bottom:1px solid var(--line)}
+.goal:last-child{border:0}
+.goal .top{display:flex;gap:8px;align-items:center}
+.goal .top span{flex:1;font-weight:500}
+.goal .pct{font:700 18px Sora,sans-serif;color:var(--accd)}
+.empty{color:var(--mut);margin:4px 0}
+.add{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) auto;gap:10px;margin-top:18px}
+@media(max-width:600px){.add{grid-template-columns:1fr}}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:14px}
+.bar div{height:22px;border-radius:7px;background:var(--sky2)}
+.bar div i{display:block;height:100%;border-radius:7px}
+.entry{display:block;width:100%;text-align:left;background:var(--card);border:0;border-radius:16px;padding:14px 16px;cursor:pointer;margin-top:10px}
+.entry b{font-family:Sora,sans-serif}
+.entry p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;z-index:9}
+.toast button{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 14px;min-height:40px;font-weight:600;cursor:pointer}
+details{margin-top:28px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.small{font-size:14px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <div>
+      <h1>Life journal</h1>
+      <p class="sub">Roz 5 minute: plan, habits, mood aur din ki seekh, sab ek jagah.</p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <nav class="wrap" id="tabs" aria-label="Sections">
+    <button data-v="aaj">Aaj</button>
+    <button data-v="habits">Habits</button>
+    <button data-v="goals">Goals</button>
+    <button data-v="history">History</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="v-aaj">
+    <div class="datebar">
+      <button class="icon" id="prev" aria-label="Pichla din">‹</button>
+      <button class="icon" id="next" aria-label="Agla din">›</button>
+      <div id="dlabel"></div>
+      <button class="btn ghost" id="todayBtn">Aaj par jao</button>
+      <span id="saved"></span>
+    </div>
+    <div class="grid">
+      <div class="col">
+        <article class="card sky">
+          <h2>Aaj ka mood kaisa hai?</h2>
+          <div class="moods" id="moods"></div>
+          <label for="energy">Energy: <span id="enval">5</span>/10</label>
+          <input type="range" id="energy" data-f="energy" min="1" max="10" value="5">
+          <div class="row2">
+            <label>Neend (ghante)<input type="number" id="sleep" data-f="sleep" min="0" max="24" step="0.5" inputmode="decimal"></label>
+            <label>Paani (glass)<input type="number" id="water" data-f="water" min="0" max="30" inputmode="numeric"></label>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Aaj ke 3 sabse zaroori kaam</h2>
+          <div class="task"><input type="checkbox" id="c0" data-f="c0" aria-label="Kaam 1 ho gaya"><input type="text" id="t0" data-f="t0" placeholder="Sabse zaroori kaam"></div>
+          <div class="task"><input type="checkbox" id="c1" data-f="c1" aria-label="Kaam 2 ho gaya"><input type="text" id="t1" data-f="t1" placeholder="Doosra kaam"></div>
+          <div class="task"><input type="checkbox" id="c2" data-f="c2" aria-label="Kaam 3 ho gaya"><input type="text" id="t2" data-f="t2" placeholder="Teesra kaam"></div>
+        </article>
+        <article class="card">
+          <h2>Aaj ki habits</h2>
+          <div id="hchecks"></div>
+          <p class="small">Habits badalne ke liye Habits tab kholo.</p>
+        </article>
+      </div>
+      <div class="col">
+        <article class="card peach">
+          <h2>Aaj ka sawal</h2>
+          <p id="prompt"></p>
+          <textarea id="note" data-f="note" placeholder="Jo mann mein hai, likh do…"></textarea>
+        </article>
+        <article class="card">
+          <h2>3 cheezein jinke liye shukriya</h2>
+          <input type="text" id="g0" data-f="g0" placeholder="1." style="margin-top:4px">
+          <input type="text" id="g1" data-f="g1" placeholder="2." style="margin-top:8px">
+          <input type="text" id="g2" data-f="g2" placeholder="3." style="margin-top:8px">
+        </article>
+        <article class="card sky">
+          <h2>Din ka review</h2>
+          <label>Aaj ki jeet<input type="text" id="win" data-f="win" placeholder="Chhoti si bhi jeet chalegi"></label>
+          <label>Aaj ki seekh<input type="text" id="lesson" data-f="lesson" placeholder="Aaj kya samajh aaya?"></label>
+          <label>Kal kya behtar karunga<input type="text" id="better" data-f="better" placeholder="Ek cheez"></label>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-habits" hidden>
+    <article class="card">
+      <h2>Pichhle 21 din</h2>
+      <div class="scroll"><table class="hg" id="hgrid"></table></div>
+    </article>
+    <article class="card sky" style="margin-top:18px">
+      <h2>Meri habits</h2>
+      <div class="list" id="hlist"></div>
+      <form id="hadd" class="li" style="margin-top:14px">
+        <input type="text" id="hnew" placeholder="Nayi habit, jaise 10 min walk" aria-label="Nayi habit">
+        <button class="btn" type="submit">Jodo</button>
+      </form>
+    </article>
+  </section>
+
+  <section id="v-goals" hidden>
+    <div class="areas" id="areas"></div>
+    <form class="add" id="gadd">
+      <select id="garea" aria-label="Life area"></select>
+      <input type="text" id="gnew" placeholder="Naya goal, jaise 31 March tak 5 kg kam" aria-label="Naya goal">
+      <button class="btn" type="submit">Goal jodo</button>
+    </form>
+  </section>
+
+  <section id="v-history" hidden>
+    <article class="card sky">
+      <h2>Pichhle 14 din ka mood</h2>
+      <div class="bars" id="mbars"></div>
+    </article>
+    <label for="q" style="margin-top:22px">Purani entries mein dhoondo</label>
+    <input type="search" id="q" placeholder="Koi shabd likho…">
+    <div id="entries"></div>
+    <details>
+      <summary>Backup</summary>
+      <p class="small">Apna poora journal copy karke kahin safe rakh lo, ya purana backup yahan paste karke wapas lao.</p>
+      <button class="btn ghost" id="copyB" type="button">Backup copy karo</button>
+      <label for="restore">Backup paste karo</label>
+      <textarea id="restore"></textarea>
+      <button class="btn" id="restoreB" type="button" style="margin-top:10px">Backup se wapas lao</button>
+      <p class="small" id="bmsg"></p>
+    </details>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+const today=()=>key(new Date());
+const fmt=(k,o)=>parse(k).toLocaleDateString('en-IN',o||{weekday:'long',day:'numeric',month:'long'});
+const uidGen=()=>Math.random().toString(36).slice(2,9);
+
+const MOODS=[[1,'Bura','#e5484d'],[2,'Theek nahi','#f2994a'],[3,'Theek','#e9c46a'],[4,'Accha','#5bbf8a'],[5,'Zabardast','#2a9d8f']];
+const DEF_H=[['h1','Subah jaldi uthna'],['h2','Exercise ya walk'],['h3','20 minute padhai'],['h4','10 minute meditation'],['h5','Junk food nahi'],['h6','Phone 1 ghante se kam social media']].map(([id,n])=>({id,n}));
+const AREAS=['Health','Paisa aur career','Rishte','Mann aur sukoon','Seekhna'];
+const PROMPTS=['Aaj kis ek kaam ko poora karke tumhe sabse zyada sukoon milega?','Kaunsi aadat tumhe peeche kheench rahi hai, aur aaj usse kaise bachoge?','Ek saal baad tum khud ko kahan dekhna chahte ho?','Aaj kisne tumhari madad ki, ya tumne kiski?','Kis baat ki chinta ho rahi hai? Usme tumhare control mein kya hai?','Aaj kaunsa kaam tum taal rahe ho, aur kyon?','Agar aaj sirf ek cheez badal sako, to kya badloge?','Pichhle hafte ki sabse achhi yaad kya hai?','Kaunsi baat tumhe energy deti hai, aur kaunsi energy khaati hai?','Aaj khud ko kis baat ke liye maaf karna chahiye?','Tumhare 3 sabse bade goals kya hain, aur aaj unke liye kya kiya?','Kis insaan se baat karni chahiye jisse kaafi time se nahi ki?','Aaj ka din 10 mein se kitna, aur 1 point badhane ke liye kya karte?','Kaunsi cheez tumhe aaj seekhni hai?','Paise ko lekar aaj ek samajhdaar kadam kya ho sakta hai?','Agar darr na hota, to tum aaj kya karte?','Tumhari body aaj kya keh rahi hai: neend, khana, thakaan?','Aaj kis baat pe gussa ya chidh aayi? Uske peeche asli wajah kya thi?','Tumhari zindagi ki 3 sabse keemti cheezein kaunsi hain?','Aaj kaunsa chhota sa kaam karke kal wale tum khush honge?','Kaun si purani galti se tumne sabse zyada seekha?','Aaj tum kis cheez ko "na" kehna chahte ho?','Kaunsa insaan tumhe inspire karta hai, aur kyon?','Aaj ka sabse mushkil pal kaunsa tha, aur tumne use kaise sambhala?','Agle 7 din ka ek goal kya hai?','Kis cheez pe tum zaroorat se zyada time de rahe ho?','Aaj tumne apne liye kya kiya?','Kaunsi baat ke liye tum khud par garv karte ho?','Kal subah uthkar sabse pehle kya karoge?','Is mahine tum kaunsi ek aadat pakki karna chahte ho?'];
+
+let S={days:{},habits:null,goals:null};
+let cur=today(),view='aaj',db=null,uid=null,online=false;
+const LK='lifejournal.v1';
+try{const j=JSON.parse(localStorage.getItem(LK)||'null');if(j&&typeof j==='object')S={days:j.days||{},habits:j.habits||null,goals:j.goals||null}}catch(e){}
+const cacheLocal=()=>{try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}};
+const habits=()=>S.habits?.list||DEF_H;
+const goals=()=>S.goals?.list||[];
+const day=k=>S.days[k]||{};
+const docVal=k=>k==='habits'?S.habits:k==='goals'?S.goals:S.days[k.slice(1)];
+const setDoc=(k,v)=>{if(k==='habits')S.habits=v;else if(k==='goals')S.goals=v;else if(k[0]==='d')S.days[k.slice(1)]=v};
+const allKeys=()=>[...(S.habits?['habits']:[]),...(S.goals?['goals']:[]),...Object.keys(S.days).map(d=>'d'+d)];
+
+/* ---------- saving ---------- */
+const pending=new Set();let timer,busy=false;
+const flag=t=>{$('saved').textContent=t};
+function touch(k){const v=docVal(k);if(v){v.ts=Date.now();v.k=k}pending.add(k);cacheLocal();flag('Save ho raha hai…');clearTimeout(timer);timer=setTimeout(flush,700)}
+async function flush(){
+  if(!db){pending.clear();flag(online?'Save ho gaya':'Is browser mein save ho gaya');return}
+  if(busy)return;busy=true;
+  const ks=[...pending];pending.clear();
+  try{for(const k of ks){const v=docVal(k);if(v)await db.doc('data/users/'+uid+'/'+k).set(JSON.parse(JSON.stringify(v)))}flag('Save ho gaya')}
+  catch(e){ks.forEach(k=>pending.add(k));flag('Save nahi hua, dobara koshish…');setTimeout(flush,5000)}
+  busy=false;if(pending.size)flush();
+}
+
+/* ---------- streaks & stats ---------- */
+const hasEntry=d=>!!(d&&(d.mood||d.note||d.win||d.t0||d.g0||(d.h&&Object.values(d.h).some(Boolean))));
+function streak(test){let k=today();if(!test(day(k)))k=addDays(k,-1);let n=0;while(test(day(k))){n++;k=addDays(k,-1)}return n}
+function kpis(){
+  const t=day(today()),hs=habits(),done=hs.filter(h=>t.h?.[h.id]).length;
+  let sum=0,c=0;for(let i=0;i<7;i++){const m=day(addDays(today(),-i)).mood;if(m){sum+=m;c++}}
+  const avg=c?(sum/c):0,mood=c?MOODS[Math.round(avg)-1][1]:'—';
+  $('kpis').innerHTML=[[streak(hasEntry)+' din','Journal streak'],[done+'/'+hs.length,'Aaj ki habits'],[mood,'7 din ka mood']].map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${s}</span></div>`).join('');
+}
+
+/* ---------- today ---------- */
+const TEXT=['sleep','water','t0','t1','t2','g0','g1','g2','note','win','lesson','better'];
+function fillToday(){
+  const d=day(cur);
+  $('dlabel').textContent=cur===today()?'Aaj, '+fmt(cur,{day:'numeric',month:'long'}):fmt(cur);
+  $('next').disabled=cur>=addDays(today(),1);
+  $('todayBtn').hidden=cur===today();
+  TEXT.forEach(f=>{const e=$(f);if(document.activeElement!==e)e.value=d[f]??''});
+  [0,1,2].forEach(i=>{$('c'+i).checked=!!d['c'+i];$('c'+i).parentNode.classList.toggle('done',!!d['c'+i])});
+  $('energy').value=d.energy??5;$('enval').textContent=d.energy??5;
+  const idx=Math.floor(parse(cur)/864e5);$('prompt').textContent=PROMPTS[((idx%PROMPTS.length)+PROMPTS.length)%PROMPTS.length];
+  renderMoods();renderChecks();
+}
+function renderMoods(){const m=day(cur).mood;$('moods').innerHTML=MOODS.map(([v,n,c])=>`<button type="button" data-mood="${v}" aria-pressed="${m===v}"><i style="background:${c}"></i>${n}</button>`).join('')}
+function renderChecks(){
+  const d=day(cur),hs=habits();
+  $('hchecks').innerHTML=hs.length?hs.map(h=>{const s=streak(x=>x.h?.[h.id]);return`<label class="chk"><input type="checkbox" data-h="${esc(h.id)}" ${d.h?.[h.id]?'checked':''}>${esc(h.n)}<em class="${s>=3?'hot':''}">${s?s+' din streak':''}</em></label>`}).join(''):'<p class="empty">Abhi koi habit nahi hai.</p>';
+}
+const ed=()=>S.days[cur]??={};
+$('v-aaj').addEventListener('input',e=>{
+  const t=e.target,f=t.dataset.f;
+  if(f){ed()[f]=t.type==='checkbox'?t.checked:t.value;if(f==='energy'){ed().energy=+t.value;$('enval').textContent=t.value}
+    if(t.type==='checkbox')t.parentNode.classList.toggle('done',t.checked);touch('d'+cur);kpis();return}
+  if(t.dataset.h){const d=ed();d.h={...(d.h||{}),[t.dataset.h]:t.checked};touch('d'+cur);renderChecks();kpis()}
+});
+$('moods').addEventListener('click',e=>{const b=e.target.closest('[data-mood]');if(!b)return;const v=+b.dataset.mood;ed().mood=ed().mood===v?0:v;touch('d'+cur);renderMoods();kpis()});
+const go=k=>{cur=k;fillToday()};
+$('prev').onclick=()=>go(addDays(cur,-1));
+$('next').onclick=()=>go(addDays(cur,1));
+$('todayBtn').onclick=()=>go(today());
+
+/* ---------- toast with undo ---------- */
+let tEl,tTimer;
+function toast(msg,undo){tEl?.remove();clearTimeout(tTimer);tEl=document.createElement('div');tEl.className='toast';tEl.innerHTML=`<span>${esc(msg)}</span><button type="button">Wapas lao</button>`;tEl.querySelector('button').onclick=()=>{undo();tEl.remove()};document.body.append(tEl);tTimer=setTimeout(()=>tEl?.remove(),6000)}
+
+/* ---------- habits view ---------- */
+function renderHabits(){
+  const hs=habits(),days=[...Array(21)].map((_,i)=>addDays(today(),i-20));
+  $('hgrid').innerHTML=`<thead><tr><th>Habit</th>${days.map(k=>`<th>${parse(k).getDate()}</th>`).join('')}<th>Streak</th><th>30 din</th></tr></thead><tbody>`+
+  hs.map(h=>{let c=0;for(let i=0;i<30;i++)if(day(addDays(today(),-i)).h?.[h.id])c++;
+    return`<tr><td>${esc(h.n)}</td>${days.map(k=>`<td><div class="sq ${day(k).h?.[h.id]?'on':''}" title="${fmt(k,{day:'numeric',month:'short'})}"></div></td>`).join('')}<td>${streak(x=>x.h?.[h.id])}</td><td>${Math.round(c/30*100)}%</td></tr>`}).join('')+'</tbody>';
+  $('hlist').innerHTML=hs.map(h=>`<div class="li"><input type="text" value="${esc(h.n)}" data-ren="${esc(h.id)}" aria-label="Habit ka naam"><button class="icon" type="button" data-del="${esc(h.id)}" aria-label="Habit hatao">×</button></div>`).join('')||'<p class="empty">Upar se nayi habit jodo.</p>';
+}
+const saveHabits=list=>{S.habits={list};touch('habits')};
+$('hadd').addEventListener('submit',e=>{e.preventDefault();const n=$('hnew').value.trim();if(!n)return;saveHabits([...habits(),{id:uidGen(),n}]);$('hnew').value='';renderHabits();kpis()});
+$('hlist').addEventListener('input',e=>{const id=e.target.dataset.ren;if(!id)return;saveHabits(habits().map(h=>h.id===id?{...h,n:e.target.value}:h))});
+$('hlist').addEventListener('change',()=>renderHabits());
+$('hlist').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;const old=habits();const h=old.find(x=>x.id===id);saveHabits(old.filter(x=>x.id!==id));renderHabits();kpis();toast('"'+h.n+'" hata di',()=>{saveHabits(old);renderHabits();kpis()})});
+
+/* ---------- goals view ---------- */
+$('garea').innerHTML=AREAS.map(a=>`<option>${a}</option>`).join('');
+function renderGoals(){
+  const gs=goals();
+  $('areas').innerHTML=AREAS.map((a,i)=>{const mine=gs.filter(g=>g.a===a);
+    return`<article class="card ${i%2?'':'sky'}"><h2>${a}</h2>${mine.length?mine.map(g=>`<div class="goal"><div class="top"><span>${esc(g.t)}</span><b class="pct">${g.p|0}%</b><button class="icon" type="button" data-gdel="${esc(g.id)}" aria-label="Goal hatao">×</button></div><input type="range" min="0" max="100" step="5" value="${g.p|0}" data-gp="${esc(g.id)}" aria-label="Progress"></div>`).join(''):'<p class="empty">Is area mein abhi koi goal nahi.</p>'}</article>`}).join('');
+}
+const saveGoals=list=>{S.goals={list};touch('goals')};
+$('gadd').addEventListener('submit',e=>{e.preventDefault();const t=$('gnew').value.trim();if(!t)return;saveGoals([...goals(),{id:uidGen(),a:$('garea').value,t,p:0}]);$('gnew').value='';renderGoals()});
+$('areas').addEventListener('input',e=>{const id=e.target.dataset.gp;if(!id)return;const p=+e.target.value;saveGoals(goals().map(g=>g.id===id?{...g,p}:g));e.target.parentNode.querySelector('.pct').textContent=p+'%'});
+$('areas').addEventListener('click',e=>{const id=e.target.dataset.gdel;if(!id)return;const old=goals(),g=old.find(x=>x.id===id);saveGoals(old.filter(x=>x.id!==id));renderGoals();toast('Goal hata diya',()=>{saveGoals(old);renderGoals()})});
+
+/* ---------- history view ---------- */
+let rows=[];
+function renderHistory(){
+  $('mbars').innerHTML=[...Array(14)].map((_,i)=>{const k=addDays(today(),-i),m=day(k).mood,M=m?MOODS[m-1]:null;
+    return`<div class="bar"><span>${fmt(k,{day:'numeric',month:'short'})}</span><div><i style="width:${m?m*20:0}%;background:${M?M[2]:'transparent'}"></i></div><span>${M?M[1]:'—'}</span></div>`}).join('');
+  const q=$('q').value.trim().toLowerCase();
+  const ks=Object.keys(S.days).filter(k=>hasEntry(S.days[k])).sort().reverse();
+  rows=ks.map(k=>{const d=S.days[k];return{k,d,txt:[d.t0,d.t1,d.t2,d.g0,d.g1,d.g2,d.note,d.win,d.lesson,d.better].filter(Boolean).join(' · ')}});
+  const shown=q?rows.filter(r=>r.txt.toLowerCase().includes(q)):rows;
+  $('entries').innerHTML=shown.length?shown.map(r=>`<button class="entry" type="button" data-go="${r.k}"><b>${fmt(r.k)}</b>${r.d.mood?' · '+MOODS[r.d.mood-1][1]:''}<p>${esc((r.d.win?'Jeet: '+r.d.win+' · ':'')+(r.d.note||r.txt).slice(0,180))}</p></button>`).join(''):`<p class="empty">${q?'Kuch nahi mila.':'Abhi koi entry nahi. Aaj tab se shuru karo.'}</p>`;
+}
+$('q').addEventListener('input',renderHistory);
+$('entries').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;cur=b.dataset.go;location.hash='aaj'});
+$('copyB').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('bmsg').textContent='Backup copy ho gaya. Kisi note mein paste karke rakh lo.'}catch(e){$('restore').value=JSON.stringify(S);$('bmsg').textContent='Copy nahi ho paya, upar box se khud copy kar lo.'}};
+$('restoreB').onclick=()=>{try{const j=JSON.parse($('restore').value);if(!j||typeof j.days!=='object')throw 0;
+  Object.entries(j.days).forEach(([k,v])=>{S.days[k]=v;touch('d'+k)});if(j.habits){S.habits=j.habits;touch('habits')}if(j.goals){S.goals=j.goals;touch('goals')}
+  $('restore').value='';$('bmsg').textContent='Backup wapas aa gaya.';renderAll()}catch(e){$('bmsg').textContent='Ye backup sahi nahi lag raha.'}};
+
+/* ---------- views ---------- */
+const VIEWS=['aaj','habits','goals','history'];
+function show(){view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'aaj';
+  VIEWS.forEach(v=>$('v-'+v).hidden=v!==view);
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
+  renderAll()}
+function renderAll(){kpis();if(view==='aaj')fillToday();if(view==='habits')renderHabits();if(view==='goals')renderGoals();if(view==='history')renderHistory()}
+$('tabs').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)location.hash=v});
+addEventListener('hashchange',show);
+show();
+
+/* ---------- offline app ---------- */
+flag('Is phone mein save hota hai');
+try{navigator.storage?.persist?.()}catch(e){}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
